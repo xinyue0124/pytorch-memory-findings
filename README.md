@@ -28,6 +28,30 @@ uv run python f3_unnecessary_copies.py
 
 Needs a CUDA GPU or an Apple Silicon Mac. `findings/mem.py` picks the device and reads live memory.
 
+## Use it from an AI agent (MCP)
+
+`mcp_server.py` is an MCP server, so an AI agent such as Claude Code or Cursor can reproduce a finding, read the diagnosis, and check that the fix works, using measured numbers instead of guessing.
+
+| Tool | What the agent gets |
+|---|---|
+| `list_findings` | The findings this server can reproduce |
+| `explain_finding(name)` | Symptom, cause and fix |
+| `run_check(name, variant)` | One measured number, `before` (the bug) or `after` (the fix) |
+| `compare(name)` | Before and after, and whether the fix lowered the metric |
+
+Add it to Claude Code:
+
+```bash
+claude mcp add pytorch-memory-findings -- uv run --directory /path/to/pytorch-memory-findings python mcp_server.py
+```
+
+Design choices:
+- **Typed inputs and outputs.** Finding names and variants are fixed choices in the tool schema, so a wrong argument is rejected before anything runs. Results are small structured objects, not raw logs, so they fit in an agent's context.
+- **Errors go back to the agent.** Bad input returns a tool error the agent can read and correct, instead of crashing the server.
+- **The agent can verify, not just diagnose.** `compare` closes the loop: find the problem, apply the fix, measure again.
+
+`tests/test_mcp_server.py` starts the server over stdio and calls every tool as a client would, including bad input. Run it with `uv run pytest`. It needs a CUDA or Apple Silicon GPU, so it is not in CI.
+
 ## Finding 1: leak from accumulating a loss tensor
 
 - **Symptom:** during validation, memory grows every batch until the job runs out of memory.
@@ -65,4 +89,4 @@ Without a sync after each step, the "before" version of finding 3 ran out of mem
 
 ## How this was built
 
-I built this with Claude Code, an AI coding agent, as a short study project on GPU memory. The agent wrote and ran the code. Every number in this README comes from those runs, and each one repeated exactly. Where a result was not proven, like the out-of-memory behavior above, it is written as a hypothesis.
+I built this with Claude Code, an AI coding agent, as a short study project on GPU memory and MCP. The agent wrote and ran the code. Every number in this README comes from those runs, and each one repeated exactly. Where a result was not proven, like the out-of-memory behavior above, it is written as a hypothesis.
