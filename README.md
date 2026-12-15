@@ -89,4 +89,4 @@ Without a sync after each step, the "before" version of finding 3 ran out of mem
 
 ## How this was built
 
-I built this with Claude Code, an AI coding agent, as a short study project on GPU memory and MCP. The agent wrote and ran the code. Every number in this README comes from those runs, and each one repeated exactly. Where a result was not proven, like the out-of-memory behavior above, it is written as a hypothesis.
+I built this with Claude Code, an AI coding agent, as a short study project on GPU memory and MCP. The agent wrote and ran the code. Every number in this README comes from those runs. Where a result was not proven, like the out-of-memory behavior above, it is written as a hypothesis.
