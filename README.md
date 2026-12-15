@@ -14,7 +14,7 @@ Measured on an Apple M5 GPU (PyTorch 2.15, MPS backend). "Live MB" is memory hel
 | 2. Delayed free: last batch's logits still referenced | 198 MB live when the output layer runs | 2 MB |
 | 3. Unnecessary copies: `torch.cat` inside a loop | 0.37 s, about 19.6 GB copied | 0.04 s, about 0.2 GB copied |
 
-Each number repeated exactly across runs on this machine.
+Memory numbers repeat exactly across runs on this machine; timings vary by about 0.01 s.
 
 ## Run
 
