@@ -1,5 +1,7 @@
 # PyTorch memory findings
 
+[中文](README.zh.md)
+
 Three small, reproducible examples of common PyTorch memory problems: a leak, a delayed free, and unnecessary copies. Each one is written up the same way: **symptom, cause, proof, fix, check**.
 
 The goal is to show how a memory finding can become something another engineer can run in under a minute and learn from.
